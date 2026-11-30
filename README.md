@@ -35,7 +35,9 @@ dotnet test
 Три независимых Kestrel на разных портах, один процесс ради удобства запуска.
 
 birzha1 - ws://127.0.0.1:5201/stream - instrument, last (строка), size, eventTime (ISO)
+
 birzha2 - ws://127.0.0.1:5202/stream - sym, px, qty, epochMs
+
 birzha3 - ws://127.0.0.1:5203/stream - nested book.{pair, mark, amount} + stamped (yyyyMMddHHmmssfff)
 
 Суммарно порядка 850 тиков/сек. Тикеры в симуляторе простые: AAA, BBB, CCC - это тестовые имена инструментов, не реальный рынок.
@@ -43,11 +45,15 @@ birzha3 - ws://127.0.0.1:5203/stream - nested book.{pair, mark, amount} + stampe
 Чтобы руками проверить сбои:
 
 curl.exe -X POST http://127.0.0.1:5201/break/drop
+
 curl.exe -X POST "http://127.0.0.1:5202/break/dupes?on=true"
+
 curl.exe -X POST "http://127.0.0.1:5203/break/hold?on=true"
 
 drop - рвёт всех клиентов этой биржи
+
 dupes - иногда шлёт повтор последнего сообщения
+
 hold - перестаёт слать данные
 
 ------------------------------

@@ -3,9 +3,13 @@
 Решение разбито на слои:
 
 MarketPulse.Domain - модели и контракты
+
 MarketPulse.Application - сбор потока, очередь, флаш в БД, воркер
+
 MarketPulse.Infrastructure - WebSocket-клиент, парсеры, EF Core, дедуп
+
 MarketPulse.Host - точка входа и DI
+
 VenueSims - три имитатора бирж
 
 ------------------------------
